@@ -285,5 +285,90 @@ document.addEventListener('DOMContentLoaded', () => {
     // CSS Transition styling for price element
     priceAmount.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
   }
+
+  /* ==================================================
+     8. KOKONUTD BACKGROUND PATHS GENERATOR
+     ================================================== */
+  const pathsSvg = document.getElementById('background-paths-svg');
+  
+  // Path generation function
+  function generateAestheticPath(index, position, type) {
+    const baseAmplitude = type === "primary" ? 150 : type === "secondary" ? 100 : 60;
+    const phase = index * 0.2;
+    const points = [];
+    const segments = type === "primary" ? 10 : type === "secondary" ? 8 : 6;
+
+    const startX = 2400;
+    const startY = 800;
+    const endX = -2400;
+    const endY = -800 + index * 25;
+
+    for (let i = 0; i <= segments; i++) {
+      const progress = i / segments;
+      const eased = 1 - Math.pow(1 - progress, 2);
+
+      const baseX = startX + (endX - startX) * eased;
+      const baseY = startY + (endY - startY) * eased;
+
+      const amplitudeFactor = 1 - eased * 0.3;
+      const wave1 = Math.sin(progress * Math.PI * 3 + phase) * (baseAmplitude * 0.7 * amplitudeFactor);
+      const wave2 = Math.cos(progress * Math.PI * 4 + phase) * (baseAmplitude * 0.3 * amplitudeFactor);
+      const wave3 = Math.sin(progress * Math.PI * 2 + phase) * (baseAmplitude * 0.2 * amplitudeFactor);
+
+      points.push({
+        x: baseX * position,
+        y: baseY + wave1 + wave2 + wave3,
+      });
+    }
+
+    const pathCommands = points.map((point, i) => {
+      if (i === 0) return `M ${point.x} ${point.y}`;
+      const prevPoint = points[i - 1];
+      const tension = 0.4;
+      const cp1x = prevPoint.x + (point.x - prevPoint.x) * tension;
+      const cp1y = prevPoint.y;
+      const cp2x = prevPoint.x + (point.x - prevPoint.x) * (1 - tension);
+      const cp2y = point.y;
+      return `C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${point.x} ${point.y}`;
+    });
+
+    return pathCommands.join(" ");
+  }
+
+  if (pathsSvg) {
+    const configs = [
+      { type: 'primary', color: 'rgba(217, 255, 99, 0.22)', width: 3, duration: 18, delay: 0, position: 1 },
+      { type: 'primary', color: 'rgba(217, 255, 99, 0.12)', width: 2, duration: 22, delay: 3, position: -1 },
+      { type: 'secondary', color: 'rgba(22, 51, 75, 0.55)', width: 5, duration: 26, delay: 1, position: 1 },
+      { type: 'secondary', color: 'rgba(14, 34, 53, 0.35)', width: 4, duration: 30, delay: 4, position: -1 },
+      { type: 'accent', color: 'rgba(255, 255, 255, 0.10)', width: 2.5, duration: 20, delay: 2, position: 1 },
+      { type: 'accent', color: 'rgba(255, 255, 255, 0.06)', width: 1.5, duration: 24, delay: 5, position: -1 }
+    ];
+
+    configs.forEach((config, idx) => {
+      const d = generateAestheticPath(idx, config.position, config.type);
+      const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      
+      pathEl.setAttribute('d', d);
+      pathEl.classList.add('background-path');
+      
+      // Inline styling matching config
+      pathEl.style.stroke = config.color;
+      pathEl.style.fill = 'none';
+      pathEl.style.strokeWidth = `${config.width}px`;
+      
+      // Setup dasharray and offset for animation
+      // Since max length is around 3500px, 4000 is a safe boundary
+      const pathLength = 4000;
+      pathEl.style.strokeDasharray = `${pathLength}`;
+      pathEl.style.strokeDashoffset = `${pathLength}`;
+      
+      // Set animations
+      pathEl.style.animationDuration = `${config.duration}s`;
+      pathEl.style.animationDelay = `${config.delay}s`;
+      
+      pathsSvg.appendChild(pathEl);
+    });
+  }
   
 });

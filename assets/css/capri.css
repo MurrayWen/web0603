@@ -1621,3 +1621,45 @@ button {
     font-size: 2.2rem;
   }
 }
+
+/* --------------------------------------------------
+   HERO BACKGROUND PATHS (KOKONUTD EFFECT)
+-------------------------------------------------- */
+.hero-background-paths {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-background-paths svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.background-path {
+  stroke-linecap: round;
+  animation: drawPath 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes drawPath {
+  0% {
+    stroke-dashoffset: 4000;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
