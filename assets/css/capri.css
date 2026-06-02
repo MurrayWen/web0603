@@ -410,6 +410,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
 }
 
 .mockup-container {
@@ -1631,7 +1632,7 @@ button {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -1644,22 +1645,14 @@ button {
 
 .background-path {
   stroke-linecap: round;
-  animation: drawPath 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: drawPath 35s linear infinite;
 }
 
 @keyframes drawPath {
   0% {
     stroke-dashoffset: 4000;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
   }
   100% {
     stroke-dashoffset: 0;
-    opacity: 0;
   }
 }

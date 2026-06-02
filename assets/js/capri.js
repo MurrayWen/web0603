@@ -293,15 +293,15 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Path generation function
   function generateAestheticPath(index, position, type) {
-    const baseAmplitude = type === "primary" ? 150 : type === "secondary" ? 100 : 60;
+    const baseAmplitude = type === "primary" ? 60 : type === "secondary" ? 40 : 20;
     const phase = index * 0.2;
     const points = [];
     const segments = type === "primary" ? 10 : type === "secondary" ? 8 : 6;
 
-    const startX = 2400;
-    const startY = 800;
-    const endX = -2400;
-    const endY = -800 + index * 25;
+    const startX = 2000;
+    const startY = 350 + index * 50;
+    const endX = -2000;
+    const endY = 350 + index * 50;
 
     for (let i = 0; i <= segments; i++) {
       const progress = i / segments;
@@ -337,12 +337,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (pathsSvg) {
     const configs = [
-      { type: 'primary', color: 'rgba(217, 255, 99, 0.22)', width: 3, duration: 18, delay: 0, position: 1 },
-      { type: 'primary', color: 'rgba(217, 255, 99, 0.12)', width: 2, duration: 22, delay: 3, position: -1 },
-      { type: 'secondary', color: 'rgba(22, 51, 75, 0.55)', width: 5, duration: 26, delay: 1, position: 1 },
-      { type: 'secondary', color: 'rgba(14, 34, 53, 0.35)', width: 4, duration: 30, delay: 4, position: -1 },
-      { type: 'accent', color: 'rgba(255, 255, 255, 0.10)', width: 2.5, duration: 20, delay: 2, position: 1 },
-      { type: 'accent', color: 'rgba(255, 255, 255, 0.06)', width: 1.5, duration: 24, delay: 5, position: -1 }
+      { type: 'primary', color: 'url(#lime-grad)', width: 1.5, duration: 35, delay: 0, position: 1 },
+      { type: 'primary', color: 'url(#lime-grad)', width: 1.0, duration: 40, delay: 6, position: -1 },
+      { type: 'secondary', color: 'url(#navy-grad)', width: 3.0, duration: 45, delay: 2, position: 1 },
+      { type: 'secondary', color: 'url(#navy-grad)', width: 2.0, duration: 50, delay: 8, position: -1 },
+      { type: 'accent', color: 'url(#white-grad)', width: 1.2, duration: 38, delay: 4, position: 1 },
+      { type: 'accent', color: 'url(#white-grad)', width: 0.8, duration: 42, delay: 10, position: -1 }
     ];
 
     configs.forEach((config, idx) => {
@@ -358,7 +358,6 @@ document.addEventListener('DOMContentLoaded', () => {
       pathEl.style.strokeWidth = `${config.width}px`;
       
       // Setup dasharray and offset for animation
-      // Since max length is around 3500px, 4000 is a safe boundary
       const pathLength = 4000;
       pathEl.style.strokeDasharray = `${pathLength}`;
       pathEl.style.strokeDashoffset = `${pathLength}`;
